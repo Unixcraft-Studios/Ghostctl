@@ -1,5 +1,6 @@
-// Shader collection for Ghostty 1.3.x+ // Mire.glsl // Prototype // 
-// BSD-3-Clause-v2 (Modified - Name Attribution Required)
+// Shader collection for Ghostty 1.3.X+ 
+// Mire.glsl-Prototype 
+// BSD-3-Clause-v2(Modified - Name Attribution Required)
 
 //Copyright (c) 2026 GrandBIRDLizard.
 //ALL rights reserved.
@@ -70,7 +71,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     );
 
     // Organic-ish modulation
-
     float growth =
         smoothstep(
             0.15,
@@ -102,11 +102,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     ) * detail * 0.5;
 
     // Blend with framebuffer
-
     float intensity = growth * 0.32;
     col += reactionColor * intensity;
-
-    // Vignete gives the pattern
+    
+	// Vignete gives the pattern
     // more separation without destroying terminal text.
     col *= 1.0 - growth * 0.045;
     

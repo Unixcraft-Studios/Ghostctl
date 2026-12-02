@@ -50,7 +50,7 @@
 // 1 = Circular Ripple (Uniform mathematical radial expansion)
 #define PULSE_STYLE 1
 
-const vec4 TRAIL_COLOR_ACCENT = vec4(0.45, 0.20, 0.75, 1.0);
+const vec4 TRAIL_COLOR_ACCENT = vec4(0.75, 0.40, 0.10, 1.0);
 
 vec2 normalizeCoord(vec2 coord, float includeAspect) {
     vec2 result = coord / iResolution.xy;
@@ -77,7 +77,7 @@ float getSdfRectRing(vec2 p, vec2 center, vec2 halfSize, float thickness) {
     return abs(outsideSdf) - thickness * 0.5;
 }
 
-// Tesla Coil / Electric Arc Math
+// Electric Arc Math
 #if ENABLE_ELECTRIC == 1
 float random(vec2 st) {
     return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
@@ -234,7 +234,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     // Electric Arc Overlay
     #if ENABLE_ELECTRIC == 1
-        // Tightened arc core thickness for crisp rendering
+        // Tightened arc core for crisp look
         float arcThickness = 0.0025 + 0.0015 * sin(iTime * 25.0);
         float arcDist = electricArc(vu, centerCC, centerPC, iTime, easedTrailProgress);
         
@@ -244,13 +244,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         
         vec3 pulseArcColor = mix(iCursorColor.rgb, TRAIL_COLOR_ACCENT.rgb, 0.5 + 0.5 * sin(iTime * 20.0));
         
-        // Apply crisp electric core line
+        // crisp core line
         finalColor = mix(finalColor, pulseArcColor, arcAlpha * ARC_CORE_INTENSITY);
-        // Apply muted ambient glow so it doesn't wash out the terminal cursor text
+        // muted ambient glow to not wash out the terminal cursor text
         finalColor = mix(finalColor, iCursorColor.rgb * 0.3, glowAlpha * ARC_GLOW_INTENSITY);
     #endif
 
-    // Pulse (End-Animation)
+    // Pulse(End-Animation)
     #if ENABLE_PULSE == 1
         float pulseProgress = clamp((iTime - iTimeCursorChange) / PULSE_DURATION, 0.0, 1.0);
         float pulseActive = isFarEnough * isOnSeparateLine * step(pulseProgress, 0.999);

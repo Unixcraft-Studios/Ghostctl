@@ -32,18 +32,18 @@ const vec3[24] samples = vec3[24](
   vec3(-2.8769733643574344, 3.9652268864187157, 0.20412414523193154)
 );
 
-// Macro toggles tweaking
+// Macro toggles
 #define BLOOM_INTENSITY 0.030
 #define BREATHE_SPEED 1.0
 #define BREATHE_SCALE 0.45
 
-// Optimized luminance calculation 
+// Luminance
 float lum(vec3 c) {
   return dot(c, vec3(0.299, 0.587, 0.114));
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-  // Ghostty 1.3.x stability guard
+  // Ghostty stability guard
   if (iResolution.y == 0.0) return;
 
   vec2 uv = fragCoord.xy / iResolution.xy;
@@ -52,7 +52,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec3 color = baseTex.rgb;
   float originalAlpha = baseTex.a;
 
-  // Oscillate smoothly
+  // Oscillate
   float breath = 1.0 + BREATHE_SCALE * sin(iTime * BREATHE_SPEED);
   vec2 stepSize = (vec2(1.414) * breath) / iResolution.xy;
 
@@ -64,15 +64,15 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     
     float l = lum(c);
     
-    // smooth mask
+    // Smooth-mask
     float mask = smoothstep(0.2, 0.5, l);
     
     bloom += mask * s.z * c;
   }
 
-  // Composite bloom over the original color
+  // Composite bloom over original color
   color += bloom * BLOOM_INTENSITY;
 
-  // Restore the alpha
+  // Restore alpha
   fragColor = vec4(color, originalAlpha);
 }

@@ -1,6 +1,5 @@
 // shader collection for use with ghostty 1.3.x
-// Ghostty 1.3.x+ Master-TV
-// Durakuras-Hideout.glsl
+// Kyoi-no-Hado.glsl
 // Optimized for high res and hrz systems
 
 // BSD 3-Clause License (Modified - Name Attribution Required)

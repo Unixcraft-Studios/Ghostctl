@@ -10,14 +10,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float jitter = (sin(t * 100.0) * 0.02) * smoothstep(0.2, 0.0, t);
     uv.x += jitter;
 
-    // The Static tuned for grain
+    // TV Static 
     float noise = fract(sin(dot(uv + t, vec2(12.9898, 78.233))) * 43758.5453);
     
-    //  Short TV opening animation
+    //  Short Animation
     vec4 terminal = texture(iChannel0, uv);
-    float intensity = clamp(2.0 - t, 0.0, 1.0);
+    float intensity = clamp(1.2 - t, 0.0, 1.0);
     
-    //  Final Output
+    //  Output
     vec3 color = mix(terminal.rgb, vec3(noise), intensity);
     fragColor = vec4(color, 1.0);
 }

@@ -31,7 +31,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // Curvature
     uv = curve(uv);
 
-    // CHROMATIC ABERRATION & JITTER 
+    // Chromatic Aberration & Jitter
     float jitter = sin(0.3*t+uv.y*21.0)*sin(0.7*t+uv.y*29.0)*sin(0.3+0.33*t+uv.y*31.0)*0.0006;
     
     vec3 col;
@@ -40,21 +40,21 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     col.g = texture(iChannel0, vec2(jitter + uv.x + 0.0000, uv.y - 0.0008)).y + 0.05;
     col.b = texture(iChannel0, vec2(jitter + uv.x - 0.0008, uv.y + 0.0000)).z + 0.05;
 
-    // COLOR CORRECTION & VIGNETTE
+    // Colour Correction & Vignette
     col = clamp(col*0.6 + 0.4*col*col*1.0, 0.0, 1.0);
     float vig = (16.0 * uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y));
     col *= vec3(pow(vig, 0.3));
     col *= vec3(0.95, 1.05, 0.95); 
     col *= 2.8;
 
-    // Anti-Moiré
+    // Anti Moiré
     float scans = clamp(0.35 + 0.35 * sin(uv.y * iResolution.y * 1.5), 0.0, 1.0);
     col *= vec3(0.4 + 0.7 * pow(scans, 1.7));
 
     float noise = fract(sin(dot(uv + t, vec2(12.9898, 78.233))) * 43758.5453);
     float staticIntensity = smoothstep(0.6, 0.0, t);
     col = mix(col, vec3(noise), staticIntensity);
-    //Check Bounds
+    // Bounds Check
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
         col = vec3(0.0);
     }
