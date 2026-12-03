@@ -89,9 +89,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     growth *= radialMask;
 
     vec3 reactionColor = vec3(
-        concentration * 0.55,
-        concentration * 0.18,
-        concentration * 0.75
+        concentration *	1.65,
+        concentration * 0.29,
+        concentration * 0.45
     );
 
     // Fine luminous structures.
@@ -106,7 +106,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     col += reactionColor * intensity;
     
 	// Vignete gives the pattern
-    // more separation without destroying terminal text.
+    // space without destroying terminal text.
     col *= 1.0 - growth * 0.045;
     
     fragColor = vec4(col, 1.0);
